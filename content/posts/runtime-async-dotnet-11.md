@@ -1,7 +1,7 @@
 ---
 title: "Async Without the State Machine: I Measured .NET 11 Runtime Async Myself"
-date: 2026-12-13T12:00:00+04:00
-draft: true
+date: 2026-12-06T03:40:00+04:00
+draft: false
 type: "post"
 tags: ["dotnet", "csharp", "performance", "async", "jit", "assembly", "benchmarks", "dotnet11"]
 description: "Everyone shared the same runtime async numbers after .NET 11 shipped, so I measured it myself: BenchmarkDotNet, the JIT's own assembly output, and two community claims put to the test."
