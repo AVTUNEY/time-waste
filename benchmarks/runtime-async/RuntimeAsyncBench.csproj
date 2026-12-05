@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <!-- Keep the host on .NET 10 so the project still builds before the .NET 11 SDK is installed. -->
+    <TargetFrameworks>net10.0</TargetFrameworks>
+  </PropertyGroup>
+
+  <!-- net11.0 is added only when the .NET 11 SDK is the one doing the build. -->
+  <PropertyGroup Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+  </PropertyGroup>
+
+  <!--
+    The "net11-runtime-async" job builds with -p:BenchRuntimeAsync=true.
+    That turns on the compiler feature that emits runtime-async methods instead of state machines.
+    It builds into separate bin/obj folders so it never reuses the classic build's output.
+    If the switch changes in a later .NET 11 release, update it here only.
+  -->
+  <PropertyGroup Condition="'$(BenchRuntimeAsync)' == 'true'">
+    <Features>$(Features);runtime-async=on</Features>
+    <DefineConstants>$(DefineConstants);RUNTIME_ASYNC</DefineConstants>
+    <OutputPath>bin\runtime-async\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\runtime-async\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <!-- BenchmarkDotNet writes its generated projects here; keep them out of this build. -->
+    <Compile Remove=".bdn/**" />
+    <None Remove=".bdn/**" />
+  </ItemGroup>
+
+</Project>
