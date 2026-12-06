@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(BenchRuntimeAsync)' == 'true' And '$(TargetFramework)' == 'net11.0'">
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BenchRuntimeAsync)' == 'true'">
+    <OutputPath>bin\runtime-async\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\runtime-async\$(Configuration)\$(TargetFramework)\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Paramore.Brighter/Paramore.Brighter.csproj" />
+  </ItemGroup>
+
+</Project>
